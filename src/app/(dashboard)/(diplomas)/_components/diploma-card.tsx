@@ -9,7 +9,7 @@ export default function DiplomaCard({ diploma }: { diploma: Diploma }) {
                 {/* Image */}
                 <div className="relative w-full overflow-hidden rounded cursor-pointer aspect-4/3 group">
                     <Image
-                        src={diploma.image}
+                        src={diploma.image || '/placeholder.png'}
                         alt={diploma.title}
                         fill
                         className="object-cover transition-transform duration-300 group-hover:scale-110"

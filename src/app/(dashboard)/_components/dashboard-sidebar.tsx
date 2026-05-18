@@ -58,7 +58,7 @@ export default function Sidebar() {
                     {NAV_LINKS.map(({ href, label, icon: Icon }) => {
                         const isActive =
                             href === '/'
-                                ? pathname === '/' || pathname.startsWith('/diplomas')
+                                ? pathname === '/' || pathname.startsWith('/diplomas') || pathname.startsWith('/exams')
                                 : pathname.startsWith(href)
                         return (
                             <Link
