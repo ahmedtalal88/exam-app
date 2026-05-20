@@ -222,6 +222,7 @@ export default function AdminDiplomasPage() {
                                     <Ellipsis className="size-4 text-gray-500" />
                                 </DropdownMenuTrigger>
                                 <DropdownMenuContent align="end" className="bg-gray-50 border-gray-700 ">
+
                                     <DropdownMenuItem
                                         onClick={() => router.push(`/admin/diplomas/${diploma.id}`)}
                                         className="flex items-center gap-2 font-mono text-sm  hover:bg-gray-800 cursor-pointer"
