@@ -1,8 +1,10 @@
 import { useMutation } from "@tanstack/react-query";
-import { getSession } from "next-auth/react";
+import { getSession, signOut } from 'next-auth/react'
+import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 
 export default function useChangePassword() {
+    const router = useRouter()
     return useMutation({
         mutationFn: async (data: { currentPassword: string; newPassword: string; confirmPassword: string }) => {
             const session = await getSession();
@@ -18,8 +20,10 @@ export default function useChangePassword() {
             if (!response.ok) throw new Error(payload.message || 'Failed to change password');
             return payload;
         },
-        onSuccess: () => {
-            toast.success('Password changed successfully');
+        onSuccess: async () => {
+            toast.success('Password updated successfully')
+            await signOut({ redirect: false })
+            router.push('/login')
         },
         onError: (err: Error) => {
             toast.error(err.message);

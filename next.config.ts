@@ -3,10 +3,13 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   images: {
     remotePatterns: [
-      new URL('https://exam-app.elevate-bootcamp.cloud/storage/entities/**'),
-    ]
+      {
+        protocol: 'https',
+        hostname: 'exam-app.elevate-bootcamp.cloud',
+        pathname: '/storage/entities/**',
+      },
+    ],
   },
-  serverExternalPackages: ['next-auth'],
 };
 
 export default nextConfig;

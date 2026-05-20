@@ -1,8 +1,9 @@
 'use client'
 import { useState, useEffect } from 'react'
-import { ChevronLeft, UserRound, Lock, LogIn } from 'lucide-react'
+import { ChevronLeft, UserRound, Lock, LogIn, Eye, EyeOff } from 'lucide-react'
 import { useRouter } from 'next/navigation'
 import { PhoneInput } from '@/components/ui/phone-input'
+import { toast } from 'sonner'
 import { UserProfile } from './_hooks/use-profile'
 import useUpdateProfile from './_hooks/use-update-profile'
 import useChangePassword from './_hooks/use-change-password'
@@ -23,21 +24,31 @@ export default function AccountPage() {
     const { logout } = useLogout()
 
     // Profile form
-    const [firstName, setFirstName] = useState(profile?.firstName ?? '')
-    const [lastName, setLastName] = useState(profile?.lastName ?? '')
-    const [phone, setPhone] = useState(profile?.phone ?? '')
+    const [firstName, setFirstName] = useState('')
+    const [lastName, setLastName] = useState('')
+    const [phone, setPhone] = useState('')
     //Email <field></field>
     const [showChangeEmail, setShowChangeEmail] = useState(false)
 
     const [showDeleteAccount, setShowDeleteAccount] = useState(false)
     // Password form
+    const [showCurrent, setShowCurrent] = useState(false)
+    const [showNew, setShowNew] = useState(false)
+    const [showConfirm, setShowConfirm] = useState(false)
     const [currentPassword, setCurrentPassword] = useState('')
     const [newPassword, setNewPassword] = useState('')
     const [confirmPassword, setConfirmPassword] = useState('')
 
     useEffect(() => {
         getSession().then((session) => {
-            if (session?.user) setProfile(session.user)
+            if (session?.user) {
+                setProfile({
+                    ...session.user,
+                    phone: session.user.phone?.startsWith('+')
+                        ? session.user.phone
+                        : `+2${session.user.phone}`,
+                })
+            }
         })
     }, [])
 
@@ -46,9 +57,16 @@ export default function AccountPage() {
     }
 
     const handleChangePassword = () => {
+        if (!currentPassword || !newPassword || !confirmPassword) {
+            toast.error('Please fill in all fields')
+            return
+        }
+        if (newPassword !== confirmPassword) {
+            toast.error('Passwords do not match')
+            return
+        }
         changePassword({ currentPassword, newPassword, confirmPassword })
     }
-
     return (
         <div className="flex flex-col min-h-full gap-8 p-6 bg-gray-50 ">
             {/* Breadcrumb */}
@@ -188,43 +206,78 @@ export default function AccountPage() {
                         </div>
                     </div>
                 ) : (
-                    <div className="flex flex-col flex-1 gap-4 bg-white">
+                    <div className="flex flex-col flex-1 gap-6 p-6 bg-white">
+                        {/* Current Password */}
                         <div className="flex flex-col gap-1">
                             <label className="font-mono text-sm text-gray-600">Current Password</label>
-                            <input
-                                type="password"
-                                value={currentPassword}
-                                onChange={(e) => setCurrentPassword(e.target.value)}
-                                className="px-3 py-2 font-mono text-sm border border-gray-200 outline-none focus:border-blue-400"
-                            />
+                            <div className="relative">
+                                <input
+                                    type={showCurrent ? 'text' : 'password'}
+                                    value={currentPassword}
+                                    onChange={(e) => setCurrentPassword(e.target.value)}
+                                    placeholder="••••••••"
+                                    className="w-full px-3 py-3 font-mono text-sm border border-gray-200 outline-none focus:border-blue-400 pr-10"
+                                />
+                                <button
+                                    type="button"
+                                    onClick={() => setShowCurrent(!showCurrent)}
+                                    className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400"
+                                >
+                                    {showCurrent ? <Eye className="size-4" /> : <EyeOff className="size-4" />}
+                                </button>
+                            </div>
                         </div>
+
+                        {/* New Password */}
                         <div className="flex flex-col gap-1">
                             <label className="font-mono text-sm text-gray-600">New Password</label>
-                            <input
-                                type="password"
-                                value={newPassword}
-                                onChange={(e) => setNewPassword(e.target.value)}
-                                className="px-3 py-2 font-mono text-sm border border-gray-200 outline-none focus:border-blue-400"
-                            />
+                            <div className="relative">
+                                <input
+                                    type={showNew ? 'text' : 'password'}
+                                    value={newPassword}
+                                    onChange={(e) => setNewPassword(e.target.value)}
+                                    placeholder="••••••••"
+                                    className="w-full px-3 py-3 font-mono text-sm border border-gray-200 outline-none focus:border-blue-400 pr-10"
+                                />
+                                <button
+                                    type="button"
+                                    onClick={() => setShowNew(!showNew)}
+                                    className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400"
+                                >
+                                    {showNew ? <Eye className="size-4" /> : <EyeOff className="size-4" />}
+                                </button>
+                            </div>
                         </div>
+
+                        {/* Confirm New Password */}
                         <div className="flex flex-col gap-1">
-                            <label className="font-mono text-sm text-gray-600">Confirm Password</label>
-                            <input
-                                type="password"
-                                value={confirmPassword}
-                                onChange={(e) => setConfirmPassword(e.target.value)}
-                                className="px-3 py-2 font-mono text-sm border border-gray-200 outline-none focus:border-blue-400"
-                            />
+                            <label className="font-mono text-sm text-gray-600">Confirm New Password</label>
+                            <div className="relative">
+                                <input
+                                    type={showConfirm ? 'text' : 'password'}
+                                    value={confirmPassword}
+                                    onChange={(e) => setConfirmPassword(e.target.value)}
+                                    placeholder="••••••••"
+                                    className="w-full px-3 py-3 font-mono text-sm border border-gray-200 outline-none focus:border-blue-400 pr-10"
+                                />
+                                <button
+                                    type="button"
+                                    onClick={() => setShowConfirm(!showConfirm)}
+                                    className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400"
+                                >
+                                    {showConfirm ? <Eye className="size-4" /> : <EyeOff className="size-4" />}
+                                </button>
+                            </div>
                         </div>
-                        <div className="flex justify-end mt-4">
-                            <button
-                                onClick={handleChangePassword}
-                                disabled={isChangingPassword}
-                                className="px-8 py-3 font-mono text-sm text-white transition-colors bg-blue-600 hover:bg-blue-700 disabled:opacity-50"
-                            >
-                                {isChangingPassword ? 'Saving...' : 'Save Changes'}
-                            </button>
-                        </div>
+
+                        {/* Update Button */}
+                        <button
+                            onClick={handleChangePassword}
+                            disabled={isChangingPassword}
+                            className="w-full py-3 font-mono text-sm text-white transition-colors bg-blue-600 hover:bg-blue-700 disabled:opacity-50"
+                        >
+                            {isChangingPassword ? 'Updating...' : 'Update Password'}
+                        </button>
                     </div>
                 )}
             </div>
