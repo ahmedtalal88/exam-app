@@ -56,7 +56,7 @@ export default function AdminDiplomasPage() {
     return (
         <div className="flex flex-col gap-6 p-6">
             {/* Breadcrumb */}
-            <p className="font-mono text-sm text-gray-400">Diplomas</p>
+            <p className="pb-4 font-mono text-sm text-gray-400 border-b border-gray-200">Diplomas</p>
 
             {/* Top bar */}
             <div className="flex items-center justify-between">
@@ -65,7 +65,7 @@ export default function AdminDiplomasPage() {
                     <button
                         onClick={() => setPage(p => Math.max(1, p - 1))}
                         disabled={page === 1}
-                        className="p-1 border border-gray-200 hover:bg-gray-300 disabled:opacity-40"
+                        className="p-1 bg-gray-200 border border-gray-200 hover:bg-gray-300 disabled:opacity-40"
                     >
                         <ChevronLeft className="size-4" />
                     </button>
@@ -73,14 +73,14 @@ export default function AdminDiplomasPage() {
                     <button
                         onClick={() => setPage(p => Math.min(totalPages, p + 1))}
                         disabled={page === totalPages}
-                        className="p-1 border border-gray-200 hover:bg-gray-300 disabled:opacity-40"
+                        className="p-1 bg-gray-200 border border-gray-200 hover:bg-gray-300 disabled:opacity-40"
                     >
                         <ChevronRight className="size-4" />
                     </button>
                 </div>
                 <button
                     onClick={() => router.push('/admin/diplomas/new')}
-                    className="flex items-center gap-2 px-4 py-2 font-mono text-sm text-white bg-emerald-500 hover:bg-emerald-600 transition-colors"
+                    className="flex items-center gap-2 px-4 py-2 font-mono text-sm text-white transition-colors bg-emerald-500 hover:bg-emerald-600"
                 >
                     <Plus className="size-4" />
                     Add New Diploma
@@ -88,9 +88,9 @@ export default function AdminDiplomasPage() {
             </div>
 
             {/* Search & Filters */}
-            <div className="border border-gray-200 bg-white">
+            <div className="bg-white border border-gray-200">
                 <div className="flex items-center justify-between px-4 py-3 bg-blue-600">
-                    <div className="flex items-center gap-2 text-white font-mono text-sm">
+                    <div className="flex items-center gap-2 font-mono text-sm text-white">
                         <SlidersHorizontal className="size-4" />
                         Search & Filters
                     </div>
@@ -112,34 +112,34 @@ export default function AdminDiplomasPage() {
                                 onChange={(e) => setSearchInput(e.target.value)}
                                 onKeyDown={(e) => e.key === 'Enter' && handleApply()}
                                 placeholder="Search by title"
-                                className="w-full px-4 py-2 font-mono text-sm border border-gray-200 outline-none focus:border-blue-400 pr-10"
+                                className="w-full px-4 py-2 pr-10 font-mono text-sm border border-gray-200 outline-none focus:border-blue-400"
                             />
-                            <Search className="absolute right-3 top-1/2 -translate-y-1/2 size-4 text-gray-400" />
+                            <Search className="absolute text-gray-400 -translate-y-1/2 right-3 top-1/2 size-4" />
                         </div>
                         <div className="relative w-fit">
                             <select
                                 value={immutable}
                                 onChange={(e) => setImmutable(e.target.value)}
-                                className="w-80 pl-4 pr-10 py-2 font-mono text-sm border border-gray-200 outline-none focus:border-blue-400 text-gray-400 bg-white appearance-none cursor-pointer"
+                                className="w-[326px] py-2 pl-4 pr-10 font-mono text-sm text-gray-400 bg-white border border-gray-200 outline-none appearance-none cursor-pointer w-80 focus:border-blue-400"
                             >
                                 <option value="">Immutability</option>
                                 <option value="true">Immutable</option>
                                 <option value="false">Mutable</option>
                             </select>
-                            <ChevronsUpDown className="absolute right-3 top-1/2 -translate-y-1/2 size-4 text-gray-400 pointer-events-none" />
+                            <ChevronsUpDown className="absolute text-gray-400 -translate-y-1/2 pointer-events-none right-3 top-1/2 size-4" />
                         </div>
 
                         {/* Actions */}
                         <div className="flex justify-end gap-2">
                             <button
                                 onClick={handleClear}
-                                className="px-4 py-2 font-mono text-sm text-gray-600 hover:bg-gray-100 transition-colors"
+                                className="px-4 py-2 font-mono text-sm text-gray-600 transition-colors hover:bg-gray-100"
                             >
                                 Clear
                             </button>
                             <button
                                 onClick={handleApply}
-                                className="px-4 py-2 font-mono text-sm text-white bg-gray-400 hover:bg-gray-500 transition-colors"
+                                className="px-4 py-2 font-mono text-sm text-black transition-colors bg-gray-200 hover:bg-gray-300"
                             >
                                 Apply
                             </button>
@@ -149,7 +149,7 @@ export default function AdminDiplomasPage() {
             </div>
 
             {/* Table */}
-            <div className="border border-gray-200 bg-white">
+            <div className="bg-white border border-gray-200">
                 {/* Table header */}
                 <div className="grid grid-cols-[80px_200px_1fr_80px] gap-4 px-4 py-3 bg-blue-600 font-mono text-sm text-white">
                     <span>Image</span>
@@ -165,7 +165,7 @@ export default function AdminDiplomasPage() {
                         </button>
 
                         {sortOpen && (
-                            <div className="absolute top-8 right-0 z-10 bg-white border border-gray-200 text-gray-900 shadow-md w-58">
+                            <div className="absolute right-0 z-10 text-gray-900 bg-white border border-gray-200 shadow-md top-8 w-58">
                                 {SORT_OPTIONS.map((option) => (
                                     <button
                                         key={option.value}
@@ -218,29 +218,29 @@ export default function AdminDiplomasPage() {
                                 {diploma.description}
                             </span>
                             <DropdownMenu>
-                                <DropdownMenuTrigger className="flex items-center justify-center w-8 h-8 bg-gray-200 hover:bg-gray-300  transition-colors">
-                                    <Ellipsis className="size-4 text-gray-500" />
+                                <DropdownMenuTrigger className="flex items-center justify-center w-8 h-8 transition-colors bg-gray-200 hover:bg-gray-300">
+                                    <Ellipsis className="text-gray-500 size-4" />
                                 </DropdownMenuTrigger>
-                                <DropdownMenuContent align="end" className="bg-gray-50 border-gray-700 ">
+                                <DropdownMenuContent align="end" className="border-gray-700 bg-gray-50 ">
 
                                     <DropdownMenuItem
                                         onClick={() => router.push(`/admin/diplomas/${diploma.id}`)}
-                                        className="flex items-center gap-2 font-mono text-sm  hover:bg-gray-800 cursor-pointer"
+                                        className="flex items-center gap-2 font-mono text-sm cursor-pointer hover:bg-gray-800"
                                     >
                                         <Eye className="size-4 text-emerald-400" />
                                         View
                                     </DropdownMenuItem>
                                     <DropdownMenuItem
                                         onClick={() => router.push(`/admin/diplomas/${diploma.id}/edit`)}
-                                        className="flex items-center gap-2 font-mono text-sm  hover:bg-gray-800 cursor-pointer"
+                                        className="flex items-center gap-2 font-mono text-sm cursor-pointer hover:bg-gray-800"
                                     >
-                                        <Pencil className="size-4 text-blue-400" />
+                                        <Pencil className="text-blue-400 size-4" />
                                         Edit
                                     </DropdownMenuItem>
                                     <DropdownMenuItem
-                                        className="flex items-center gap-2 font-mono text-sm  hover:bg-gray-800 cursor-pointer"
+                                        className="flex items-center gap-2 font-mono text-sm cursor-pointer hover:bg-gray-800"
                                     >
-                                        <Trash2 className="size-4 text-red-400" />
+                                        <Trash2 className="text-red-400 size-4" />
                                         Delete
                                     </DropdownMenuItem>
                                 </DropdownMenuContent>

@@ -11,14 +11,14 @@ interface FeatureItemProps {
 const FeatureItem = ({ title, description, Icon }: FeatureItemProps) => {
     return (
         <div className="flex flex-row items-start w-full gap-3">
-            <div className="box-border flex justify-center items-center shrink-0 w-8 h-8 border border-blue-600">
+            <div className="box-border flex items-center justify-center w-8 h-8 border border-blue-600 shrink-0">
                 <Icon size={18} className="text-blue-600" />
             </div>
             <div className="flex flex-col items-start gap-1.5 flex-grow">
-                <h3 className="font-mono font-semibold text-base leading-snug text-blue-600 m-0">
+                <h3 className="m-0 font-mono text-base font-semibold leading-snug text-blue-600">
                     {title}
                 </h3>
-                <p className="font-mono text-sm leading-relaxed text-gray-700 m-0">
+                <p className="m-0 font-mono text-sm leading-relaxed text-gray-700">
                     {description}
                 </p>
             </div>
@@ -61,20 +61,20 @@ export default function AuthStaticLayout() {
                     <div className="flex justify-center items-center w-9 h-9 p-1.5">
                         <FolderCode size={24} className="text-blue-600" />
                     </div>
-                    <span className="font-mono font-semibold text-lg leading-relaxed text-blue-600">
+                    <span className="font-mono text-lg font-semibold leading-relaxed text-blue-600">
                         Exam App
                     </span>
                 </header>
 
                 {/* Content */}
-                <main className="flex flex-col justify-center items-start gap-8 md:gap-10 w-full">
-                    <h1 className="font-inter font-bold text-2xl md:text-3xl leading-snug md:leading-tight text-gray-800 m-0">
+                <main className="flex flex-col items-start justify-center w-full gap-8 md:gap-10">
+                    <h1 className="m-0 text-2xl font-bold leading-snug text-gray-800 font-inter md:text-3xl md:leading-tight">
                         Empower your learning journey{" "}
                         <br className="hidden sm:block" />
                         with our smart exam platform.
                     </h1>
 
-                    <div className="flex flex-col items-start gap-6 md:gap-7 w-full">
+                    <div className="flex flex-col items-start w-full gap-6 md:gap-7">
                         {features.map((feature) => (
                             <FeatureItem
                                 key={feature.title}
