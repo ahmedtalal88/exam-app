@@ -40,7 +40,7 @@ const PhoneInput = React.forwardRef<
             ref={ref}
             defaultCountry={defaultCountry}
             className={cn(
-                "flex h-11.5 w-full items-center border border-(--gray-200) px-2.5 bg-white",
+                "flex h-11.5 w-full items-center border border-(--gray-200) bg-transparent transition-colors focus-within:border-(--blue-600)",
                 className
             )}
             flagComponent={FlagComponent}
@@ -65,7 +65,7 @@ const InputComponent = React.forwardRef<
     <Input
         ref={ref}
         className={cn(
-            "ml-3 h-4.5 border-0 bg-transparent p-0 font-mono text-[14px] text-(--gray-400) shadow-none focus-visible:ring-0",
+            "h-full min-w-0 flex-1 border-0 bg-transparent px-2.5 py-0 font-mono text-sm font-normal text-(--gray-950) shadow-none placeholder:text-(--gray-400) focus-visible:border-0 focus-visible:ring-0",
             className
         )}
         {...props}
@@ -112,22 +112,22 @@ const CountrySelect = ({
                     type="button"
                     variant="ghost"
                     disabled={disabled}
-                    className="flex h-5.25 w-26.5 items-center gap-2 border-0 bg-transparent p-0 hover:bg-transparent shadow-none"
+                    className="flex h-11.5 w-28 shrink-0 items-center justify-center gap-2 rounded-none border-0 border-r border-(--gray-200) bg-transparent px-2.5 py-0 shadow-none hover:bg-gray-50 disabled:opacity-50"
                 >
                     <FlagComponent
                         country={selectedCountry}
                         countryName={selectedCountry}
                     />
                     {selectedCountry && (
-                        <span className="font-mono text-[14px] font-medium text-(--gray-950)">
-                            {selectedCountry} (+{RPNInput.getCountryCallingCode(selectedCountry)})
+                        <span className="font-mono text-sm font-normal text-(--gray-950)">
+                            +{RPNInput.getCountryCallingCode(selectedCountry)}
                         </span>
                     )}
-                    <ChevronsUpDown className="h-2.5 w-1.5 -me-3" />
+                    <ChevronsUpDown className="size-3.5 text-(--gray-400)" />
                 </Button>
             </PopoverTrigger>
 
-            <PopoverContent className="p-0 w-75">
+            <PopoverContent className="w-80 rounded-none border border-(--gray-200) bg-white p-0 shadow-md">
                 <Command>
                     <CommandInput
                         placeholder="Search country..."
@@ -148,7 +148,7 @@ const CountrySelect = ({
                     />
 
                     <CommandList>
-                        <ScrollArea ref={scrollAreaRef} className="h-72">
+                        <ScrollArea ref={scrollAreaRef} className="h-80">
                             <CommandEmpty>No country found.</CommandEmpty>
 
                             <CommandGroup>
@@ -195,17 +195,17 @@ const CountrySelectOption = ({
     };
 
     return (
-        <CommandItem className="gap-2" onSelect={handleSelect}>
+        <CommandItem className="gap-3 px-3 py-2 font-mono" onSelect={handleSelect}>
             <FlagComponent
                 country={country}
                 countryName={countryName}
             />
 
-            <span className="flex-1 text-sm">
+            <span className="flex-1 text-sm text-(--gray-900)">
                 {countryName}
             </span>
 
-            <span className="text-sm text-foreground/50">
+            <span className="text-sm text-(--gray-500)">
                 +{RPNInput.getCountryCallingCode(country)}
             </span>
 
@@ -228,7 +228,7 @@ const FlagComponent = ({
     const Flag = country ? flags[country] : undefined;
 
     return (
-        <span className="flex h-4 w-5.75 overflow-hidden bg-gray-100 rounded-sm">
+        <span className="flex h-4 w-5.75 overflow-hidden rounded-sm bg-gray-100">
             {Flag && <Flag title={countryName} />}
         </span>
     );
