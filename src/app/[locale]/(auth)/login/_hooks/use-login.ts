@@ -1,3 +1,5 @@
+"use client";
+
 import { LoginFields } from "@/lib/types/auth";
 import { useMutation } from "@tanstack/react-query";
 import { signIn } from "next-auth/react";
@@ -20,9 +22,16 @@ export default function useLogin() {
         onSuccess: () => {
             toast.success('Successfully logged in', {
                 onAutoClose: () => {
-                    const callbackUrl = new URLSearchParams(location.search).get('callbackUrl') || '/'
-                    location.href = callbackUrl
+
+                    const locale = location.pathname.split('/')[1];
+
+                    const callbackUrl =
+                        new URLSearchParams(location.search).get('callbackUrl') ||
+                        `/${locale}/diplomas`;
+
+                    location.href = callbackUrl;
                 },
+
                 dismissible: false,
                 duration: 2000,
             });

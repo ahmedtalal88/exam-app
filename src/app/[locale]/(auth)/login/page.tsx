@@ -3,12 +3,12 @@ import LoginForm from './_components/login-form'
 import Link from 'next/link'
 
 export default function LoginPage() {
-    
+
     return (
         <main className='flex flex-col items-center justify-center min-h-screen bg-white'>
             <div className='flex flex-col w-full max-w-sm md:max-w-md '>
                 {/* Heading */}
-                <h1 className='font-inter text-2xl md:text-3xl font-bold text-gray-800 mt-38'>
+                <h1 className='text-2xl font-bold text-gray-800 font-inter md:text-3xl mt-38'>
                     Login
                 </h1>
 

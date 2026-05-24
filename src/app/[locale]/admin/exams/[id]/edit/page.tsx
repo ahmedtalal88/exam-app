@@ -6,7 +6,7 @@ import { X, Save, CloudUpload, Trash2, Plus, Ellipsis, Eye, Pencil, ExternalLink
 import useExam from '../_hooks/use-exam'
 import useUpdateExam from './_hooks/use-update-exam'
 import useQuestions from '../_hooks/use-questions'
-import useDiplomas from '@/app/admin/diplomas/_hooks/use-diplomas'
+import useDiplomas from '@/app/[locale]/admin/diplomas/_hooks/use-diplomas'
 import Link from 'next/link'
 import {
     DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger,

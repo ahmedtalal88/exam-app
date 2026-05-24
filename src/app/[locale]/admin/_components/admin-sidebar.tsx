@@ -4,7 +4,7 @@ import { usePathname, useRouter } from 'next/navigation'
 import { GraduationCap, BookOpen, UserRound, LayoutList, EllipsisVertical, LogOut, FolderCode, LayoutGrid } from 'lucide-react'
 import { getSession } from 'next-auth/react'
 import { useEffect, useState } from 'react'
-import useLogout from '@/app/(auth)/logout/_hooks/use-logout'
+import useLogout from '@/app/[locale]/(auth)/logout/_hooks/use-logout'
 import {
     DropdownMenu,
     DropdownMenuContent,

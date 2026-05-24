@@ -1,7 +1,7 @@
 'use client'
 import { X, AlertTriangle } from 'lucide-react'
 import useDeleteAccount from '../_hooks/use-delete-account'
-import useLogout from '@/app/(auth)/logout/_hooks/use-logout'
+import useLogout from '@/app/[locale]/(auth)/logout/_hooks/use-logout'
 
 type Props = {
     onClose: () => void
