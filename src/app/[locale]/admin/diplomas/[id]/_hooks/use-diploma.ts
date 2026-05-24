@@ -8,7 +8,6 @@ async function fetchDiploma(id: string): Promise<Diploma> {
         headers: { Authorization: `Bearer ${session?.token ?? ''}` },
     })
     const json = await res.json()
-    console.log(json)
     if (!res.ok) throw new Error(json.message || 'Failed to fetch diploma')
     return json.payload.diploma
 }

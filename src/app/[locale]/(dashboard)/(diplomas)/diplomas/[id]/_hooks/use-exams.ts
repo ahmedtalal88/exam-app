@@ -41,7 +41,7 @@ export default function useExams(diplomaId: string) {
             );
             const payload = await response.json();
             if (!response.ok) throw new Error('Failed to fetch exams');
-            return payload.payload as ExamsResponse;
+            return payload.payload satisfies ExamsResponse;
         },
     });
 }
