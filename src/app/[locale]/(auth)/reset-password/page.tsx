@@ -9,6 +9,8 @@ import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '
 import { PasswordInput } from '@/components/ui/password-input'
 import useResetPassword from '../forgot-password/_hooks/use-reset-password'
 import SubmissionFeedback from '@/components/shared/submission-feedback'
+import { useTranslations } from 'next-intl'
+import { Link } from '@/i18n/navigation'
 
 const schema = z.object({
     password: z.string()
@@ -24,8 +26,8 @@ const schema = z.object({
 
 type FormFields = z.infer<typeof schema>
 
-// ← component منفصل جوه نفس الملف
 function ResetPasswordForm() {
+    const t = useTranslations('auth.resetPassword')
     const searchParams = useSearchParams()
     const token = searchParams.get('token') ?? ''
     const { isPending, error, resetPassword } = useResetPassword()
@@ -50,9 +52,9 @@ function ResetPasswordForm() {
                 <Form {...form}>
                     <form onSubmit={onSubmit} className="flex flex-col w-full gap-4">
                         <div className="mb-2">
-                            <h2 className="text-2xl font-bold text-foreground">Create a New Password</h2>
+                            <h2 className="text-2xl font-bold text-foreground">{t('title')}</h2>
                             <p className="mt-1 font-mono text-sm text-muted-foreground">
-                                Create a new strong password for your account.
+                                {t('subtitle')}
                             </p>
                         </div>
 
@@ -61,7 +63,7 @@ function ResetPasswordForm() {
                             name="password"
                             render={({ field }) => (
                                 <FormItem>
-                                    <FormLabel>New Password</FormLabel>
+                                    <FormLabel>{t('newPassword')}</FormLabel>
                                     <FormControl>
                                         <PasswordInput {...field} autoComplete="new-password" />
                                     </FormControl>
@@ -75,7 +77,7 @@ function ResetPasswordForm() {
                             name="confirmPassword"
                             render={({ field }) => (
                                 <FormItem>
-                                    <FormLabel>Confirm New Password</FormLabel>
+                                    <FormLabel>{t('confirmPassword')}</FormLabel>
                                     <FormControl>
                                         <PasswordInput {...field} autoComplete="new-password" />
                                     </FormControl>
@@ -87,14 +89,14 @@ function ResetPasswordForm() {
                         <SubmissionFeedback className="mt-1">{error?.message}</SubmissionFeedback>
 
                         <Button type="submit" className="w-full mt-2" disabled={isPending || !token}>
-                            {isPending ? 'Resetting...' : 'Reset Password'}
+                            {isPending ? t('resetting') : t('submit')}
                         </Button>
 
                         <p className="text-sm text-center text-muted-foreground">
-                            Don&apos;t have an account?{' '}
-                            <a href="/register" className="font-medium text-primary hover:underline">
-                                Create yours
-                            </a>
+                            {t('noAccount')}{' '}
+                            <Link href="/register" className="font-medium text-primary hover:underline">
+                                {t('createAccount')}
+                            </Link>
                         </p>
                     </form>
                 </Form>

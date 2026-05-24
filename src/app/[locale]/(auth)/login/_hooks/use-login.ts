@@ -22,10 +22,13 @@ export default function useLogin() {
         onSuccess: () => {
             toast.success('Successfully logged in', {
                 onAutoClose: () => {
+
                     const locale = location.pathname.split('/')[1];
+
                     const callbackUrl =
                         new URLSearchParams(location.search).get('callbackUrl') ||
                         `/${locale}`;
+
                     location.href = callbackUrl;
                 },
 

@@ -44,6 +44,8 @@
     "forgotPassword": {
       "title": "Forgot Password",
       "subtitle": "Don't worry, we will help you recover your account.",
+      "email": "Email",
+      "submit": "Reset Password",
       "next": "Next →",
       "sending": "Sending...",
       "noAccount": "Don't have an account?",

@@ -16,7 +16,7 @@ function getLocale(request: NextRequest): string {
     return locales.includes(browserLang) ? browserLang : 'en'
 }
 
-export default async function middleware(request: NextRequest) {
+export default async function proxy(request: NextRequest) {
     const { pathname } = request.nextUrl;
 
     // Redirect root to detected locale

@@ -8,6 +8,9 @@ import { Input } from '@/components/ui/input'
 import { ForgotPasswordFields } from './forgot-password-stepper'
 import useForgotPassword from '../_hooks/use-forgot-password'
 import SubmissionFeedback from '@/components/shared/submission-feedback'
+import { useTranslations } from 'next-intl'
+import { Link } from '@/i18n/navigation'
+
 
 const stepSchema = z.object({
     email: z.string().email('Email is invalid'),
@@ -20,6 +23,7 @@ type Props = {
 }
 
 export default function StepForgotEmail({ form, onNext }: Props) {
+    const t = useTranslations('auth.forgotPassword')
     const { isPending, error, forgotPassword } = useForgotPassword()
 
     const stepForm = useForm<StepFields>({
@@ -42,9 +46,9 @@ export default function StepForgotEmail({ form, onNext }: Props) {
         <Form {...stepForm}>
             <form onSubmit={handleNext} className="flex flex-col w-full gap-4">
                 <div className="mt-2 mb-2">
-                    <h2 className="mt-2 mt-8 text-3xl font-bold font-inter ">Forgot Password</h2>
+                    <h2 className="mt-8 text-3xl font-bold font-inter">{t('title')}</h2>
                     <p className="mt-2 font-mono text-[16px] text-muted-foreground">
-                        Don&apos;t worry, we will help you recover your account.
+                        {t('subtitle')}
                     </p>
                 </div>
 
@@ -53,7 +57,7 @@ export default function StepForgotEmail({ form, onNext }: Props) {
                     name="email"
                     render={({ field }) => (
                         <FormItem>
-                            <FormLabel>Email</FormLabel>
+                            <FormLabel>{t('email')}</FormLabel>
                             <FormControl>
                                 <Input placeholder="user@example.com" {...field} autoComplete="email" />
                             </FormControl>
@@ -65,14 +69,14 @@ export default function StepForgotEmail({ form, onNext }: Props) {
                 <SubmissionFeedback className="mt-1">{error?.message}</SubmissionFeedback>
 
                 <Button type="submit" className="w-full mt-2" disabled={isPending}>
-                    {isPending ? 'Sending...' : 'Next →'}
+                    {isPending ? t('sending') : t('next')}
                 </Button>
 
                 <p className="text-sm text-center text-muted-foreground">
-                    Don&apos;t have an account?{' '}
-                    <a href="/register" className="font-medium text-primary hover:underline">
-                        Create yours
-                    </a>
+                    {t('noAccount')}{' '}
+                    <Link href="/register" className="font-medium text-primary hover:underline">
+                        {t('createAccount')}
+                    </Link>
                 </p>
             </form>
         </Form>

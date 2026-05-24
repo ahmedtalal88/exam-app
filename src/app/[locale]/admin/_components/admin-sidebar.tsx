@@ -43,12 +43,12 @@ export default function AdminSidebar() {
             {/* Logo */}
             <div className="flex flex-col gap-2">
                 <Image
-                    src="/Final Logo 2.png"
-                    alt="Elevate"
-                    width={192}
-                    height={37}
+                    src="/folder-code.svg"
+                    alt="Exam App"
+                    width={40}
+                    height={40}
                     className="object-contain"
-                />                <div className="flex items-center gap-2">
+                /><div className="flex items-center gap-2">
                     <FolderCode className="text-white size-7" />
                     <span className="font-mono text-lg font-semibold text-white">Exam App</span>
                 </div>

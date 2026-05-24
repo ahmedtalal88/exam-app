@@ -1,6 +1,9 @@
 'use client'
 import { UseFormReturn } from 'react-hook-form'
 import { ForgotPasswordFields } from './forgot-password-stepper'
+import { useTranslations } from 'next-intl'
+import { Link } from '@/i18n/navigation'
+
 
 type Props = {
     form: UseFormReturn<ForgotPasswordFields>
@@ -8,6 +11,7 @@ type Props = {
 }
 
 export default function StepForgotOtp({ form, onBack }: Props) {
+    const t = useTranslations('auth.forgotPassword')
     const email = form.getValues('email')
 
     return (
@@ -21,24 +25,24 @@ export default function StepForgotOtp({ form, onBack }: Props) {
             </button>
 
             <div>
-                <h2 className="text-2xl font-bold font-inter">Password Reset Sent</h2>
+                <h2 className="text-2xl font-bold font-inter">{t('resetSent')}</h2>
                 <p className="mt-2 font-mono text-sm leading-relaxed text-muted-foreground">
-                    We have sent a password reset link to:{' '}
+                    {t('resetSentDesc')}{' '}
                     <span className="text-primary">{email}</span>.
                 </p>
                 <p className="mt-2 font-mono text-sm leading-relaxed text-muted-foreground">
-                    Please check your inbox and follow the instructions to reset your password.
+                    {t('checkInbox')}
                 </p>
                 <p className="mt-2 font-mono text-sm text-muted-foreground">
-                    If you don&apos;t see the email within a few minutes, check your spam or junk folder.
+                    {t('checkSpam')}
                 </p>
             </div>
 
             <p className="text-sm text-center text-muted-foreground">
-                Don&apos;t have an account?{' '}
-                <a href="/register" className="font-medium text-primary hover:underline">
-                    Create yours
-                </a>
+                {t('noAccount')}{' '}
+                <Link href="/register" className="font-medium text-primary hover:underline">
+                    {t('createAccount')}
+                </Link>
             </p>
         </div>
     )
