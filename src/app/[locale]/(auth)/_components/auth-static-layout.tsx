@@ -1,6 +1,9 @@
+'use client';
+
 import React from 'react';
 import { cn } from '@/lib/utils/tailwind-merge';
 import { Brain, BookOpenCheck, RectangleEllipsis, FolderCode, LucideIcon } from 'lucide-react';
+import { useTranslations } from 'next-intl';
 
 interface FeatureItemProps {
     title: string;
@@ -27,20 +30,22 @@ const FeatureItem = ({ title, description, Icon }: FeatureItemProps) => {
 };
 
 export default function AuthStaticLayout() {
+    const t = useTranslations('auth.staticLayout');
+
     const features = [
         {
-            title: "Tailored Diplomas",
-            description: "Choose from specialized tracks like Frontend, Backend, and Mobile Development.",
+            title: t('features.tailoredDiplomas.title'),
+            description: t('features.tailoredDiplomas.description'),
             Icon: Brain,
         },
         {
-            title: "Focused Exams",
-            description: "Access topic-specific tests including HTML, CSS, JavaScript, and more.",
+            title: t('features.focusedExams.title'),
+            description: t('features.focusedExams.description'),
             Icon: BookOpenCheck,
         },
         {
-            title: "Smart Multi-Step Forms",
-            description: "Experience seamless and intuitive form navigation for better user input.",
+            title: t('features.smartForms.title'),
+            description: t('features.smartForms.description'),
             Icon: RectangleEllipsis,
         },
     ];
@@ -62,16 +67,15 @@ export default function AuthStaticLayout() {
                         <FolderCode size={24} className="text-blue-600" />
                     </div>
                     <span className="font-mono text-lg font-semibold leading-relaxed text-blue-600">
-                        Exam App
+                        {t('appName')}
                     </span>
                 </header>
 
                 {/* Content */}
                 <main className="flex flex-col items-start justify-center w-full gap-8 md:gap-10">
                     <h1 className="m-0 text-2xl font-bold leading-snug text-gray-800 font-inter md:text-3xl md:leading-tight">
-                        Empower your learning journey{" "}
+                        {t('headline')}{" "}
                         <br className="hidden sm:block" />
-                        with our smart exam platform.
                     </h1>
 
                     <div className="flex flex-col items-start w-full gap-6 md:gap-7">

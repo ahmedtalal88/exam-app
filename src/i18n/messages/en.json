@@ -1,3 +1,85 @@
 {
-  "title": "Home"
+  "title": "Exam App",
+  "auth": {
+    "login": {
+      "title": "Login",
+      "username": "Username",
+      "password": "Password",
+      "forgotPassword": "Forget your password?",
+      "submit": "Login",
+      "noAccount": "Don't have an account?",
+      "createAccount": "Create yours"
+    },
+    "register": {
+      "title": "Create Account",
+      "steps": {
+        "email": "Email",
+        "verifyEmail": "Verify Email",
+        "userInfo": "User Info",
+        "password": "Password"
+      },
+      "firstName": "First name",
+      "lastName": "Last name",
+      "username": "Username",
+      "phone": "Phone",
+      "next": "Next →",
+      "back": "← Back",
+      "createAccount": "Create Account",
+      "creating": "Creating...",
+      "haveAccount": "Already have an account?",
+      "login": "login",
+      "verifyOtp": "Verify OTP",
+      "otpSentTo": "Please enter the 6-digits code we have sent to:",
+      "edit": "Edit",
+      "resendIn": "You can request another code in:",
+      "didntReceive": "Didn't receive the code?",
+      "resend": "Resend",
+      "sending": "Sending...",
+      "verifyCode": "Verify Code",
+      "verifying": "Verifying...",
+      "createPassword": "Create a strong password",
+      "confirmPassword": "Confirm Password",
+      "tellUs": "Tell us more about you"
+    },
+    "forgotPassword": {
+      "title": "Forgot Password",
+      "subtitle": "Don't worry, we will help you recover your account.",
+      "next": "Next →",
+      "sending": "Sending...",
+      "noAccount": "Don't have an account?",
+      "createAccount": "Create yours",
+      "resetSent": "Password Reset Sent",
+      "resetSentDesc": "We have sent a password reset link to:",
+      "checkInbox": "Please check your inbox and follow the instructions to reset your password.",
+      "checkSpam": "If you don't see the email within a few minutes, check your spam or junk folder."
+    },
+    "resetPassword": {
+      "title": "Create a New Password",
+      "subtitle": "Create a new strong password for your account.",
+      "newPassword": "New Password",
+      "confirmPassword": "Confirm New Password",
+      "submit": "Reset Password",
+      "resetting": "Resetting...",
+      "noAccount": "Don't have an account?",
+      "createAccount": "Create yours"
+    },
+    "staticLayout": {
+      "appName": "Exam App",
+      "headline": "Empower your learning journey with our smart exam platform.",
+      "features": {
+        "tailoredDiplomas": {
+          "title": "Tailored Diplomas",
+          "description": "Choose from specialized tracks like Frontend, Backend, and Mobile Development."
+        },
+        "focusedExams": {
+          "title": "Focused Exams",
+          "description": "Access topic-specific tests including HTML, CSS, JavaScript, and more."
+        },
+        "smartForms": {
+          "title": "Smart Multi-Step Forms",
+          "description": "Experience seamless and intuitive form navigation for better user input."
+        }
+      }
+    }
+  }
 }

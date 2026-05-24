@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation';
 import { routing } from '../../i18n/routing';
 import { Geist_Mono, Inter, Noto_Kufi_Arabic } from "next/font/google";
 import Providers from "@/components/providers/global";
-import { getTranslations, setRequestLocale } from 'next-intl/server';
+import { getMessages, getTranslations, setRequestLocale } from 'next-intl/server';
 
 type LayoutProps = {
     children: React.ReactNode;
@@ -58,13 +58,15 @@ export default async function LocaleLayout({
 
     setRequestLocale(locale);
 
+    const messages = await getMessages();
+
     return (
         <div
             lang={locale}
             dir={locale === "ar" ? "rtl" : "ltr"}
-            className={`${inter.variable} ${geistMono.className} ${notoKufiArabic.variable} h-full antialiased`}
+            className={`${inter.variable} ${geistMono.variable} ${notoKufiArabic.variable} h-full antialiased`}
         >
-            <Providers>{children}</Providers>
+            <Providers messages={messages} locale={locale}>{children}</Providers>
         </div>
     );
 }

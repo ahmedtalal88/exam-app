@@ -4,6 +4,7 @@ import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { registerSchema } from '@/lib/schemes/auth.schema'
 import { RegisterFields } from '@/lib/types/auth'
+import { useTranslations } from 'next-intl'
 import useRegister from '../_hooks/use-register'
 import useSentOtp from '../_hooks/use-sent-otp'
 import StepEmail from './step-email'
@@ -11,17 +12,18 @@ import StepOtp from './step-otp'
 import StepUserInfo from './step-user-info'
 import StepPassword from './step-password'
 
-const STEPS = [
-    { id: 1, label: 'Email' },
-    { id: 2, label: 'Verify Email' },
-    { id: 3, label: 'User Info' },
-    { id: 4, label: 'Password' },
-]
-
 export default function RegisterStepper() {
+    const t = useTranslations('auth.register')
     const [currentStep, setCurrentStep] = useState(1)
     const { isPending, error, register } = useRegister()
     const { sentOtp } = useSentOtp()
+
+    const STEPS = [
+        { id: 1, label: t('steps.email') },
+        { id: 2, label: t('steps.verifyEmail') },
+        { id: 3, label: t('steps.userInfo') },
+        { id: 4, label: t('steps.password') },
+    ]
 
     const form = useForm<RegisterFields>({
         resolver: zodResolver(registerSchema),
