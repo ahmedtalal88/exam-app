@@ -23,6 +23,7 @@ export default function Sidebar() {
     const { logout } = useLogout()
     const [user, setUser] = useState<{ firstName?: string; email?: string; profilePhoto?: string } | null>(null)
 
+    // Load user from session
     useEffect(() => {
         getSession().then((session) => {
             if (session?.user) {
@@ -39,13 +40,8 @@ export default function Sidebar() {
         <aside className="flex flex-col gap-15 items-start p-10 bg-blue-50 h-full w-90.5 shrink-0">
             {/* Logo */}
             <div className="flex flex-col gap-2">
-                <Image
-                    src="/logo.png"
-                    alt="Elevate"
-                    width={192}
-                    height={37}
-                    className="object-contain"
-                /><div className="flex items-center gap-2">
+                <Image src="/logo.png" alt="Elevate" width={192} height={37} className="object-contain" />
+                <div className="flex items-center gap-2">
                     <FolderCode className="text-blue-600 size-7" />
                     <span className="font-mono text-lg font-semibold text-blue-600">Exam App</span>
                 </div>
@@ -53,7 +49,7 @@ export default function Sidebar() {
 
             {/* Navigation */}
             <nav className="flex flex-col justify-between flex-1 w-full min-h-0">
-                {/* Links */}
+                {/* Nav Links */}
                 <div className="flex flex-col w-full gap-2">
                     {NAV_LINKS.map(({ href, label, icon: Icon }) => {
                         const isActive =
@@ -77,24 +73,20 @@ export default function Sidebar() {
                     })}
                 </div>
 
-                {/* User info */}
+                {/* User Info */}
                 <div className="flex items-center justify-between w-full">
                     <div className="flex items-center gap-2">
                         {/* Avatar */}
                         <div className="size-13.5 rounded-full border border-blue-600 overflow-hidden shrink-0 bg-white">
                             {user?.profilePhoto ? (
-                                <Image
-                                    src={user.profilePhoto}
-                                    alt={user.firstName ?? ''}
-                                    className="object-cover size-full"
-                                />
+                                <Image src={user.profilePhoto} alt={user.firstName ?? ''} className="object-cover size-full" />
                             ) : (
                                 <div className="flex items-center justify-center text-xl font-bold text-blue-600 bg-blue-100 size-full">
                                     {user?.firstName?.[0]?.toUpperCase() ?? '?'}
                                 </div>
                             )}
                         </div>
-                        {/* Info */}
+                        {/* Name & Email */}
                         <div className="flex flex-col overflow-hidden">
                             <span className="font-mono text-base font-medium text-blue-600 truncate">
                                 {user?.firstName ?? 'Loading...'}
@@ -105,7 +97,7 @@ export default function Sidebar() {
                         </div>
                     </div>
 
-                    {/* Menu */}
+                    {/* Dropdown Menu */}
                     <DropdownMenu>
                         <DropdownMenuTrigger className="flex items-center justify-center transition-colors rounded size-7 hover:bg-blue-100">
                             <EllipsisVertical className="text-gray-500 size-18px" />

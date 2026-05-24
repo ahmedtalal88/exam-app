@@ -1,8 +1,9 @@
 'use server'
 
 import { JSON_HEADER } from "../constants/constant.api";
-import { LoginResponse, RegisterFields } from "../types/auth";
+import { RegisterFields } from "../types/auth";
 
+// Server action — register new user
 export async function registerAction(fields: RegisterFields) {
     const response = await fetch(`${process.env.NEXT_PUBLIC_API}/api/auth/register`, {
         method: 'POST',
@@ -15,16 +16,10 @@ export async function registerAction(fields: RegisterFields) {
             lastName: fields.lastName,
             phone: fields.phone,
         }),
-        headers: {
-            ...JSON_HEADER,
-        },
+        headers: { ...JSON_HEADER },
     })
 
     const payload = await response.json();
-
-    if (!response.ok) {
-        throw new Error(payload.message || 'Registration failed')
-    }
-
+    if (!response.ok) throw new Error(payload.message || 'Registration failed')
     return payload
 }

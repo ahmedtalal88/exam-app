@@ -1,10 +1,7 @@
 import { z } from "zod";
-import {
-    loginSchema,
-    registerSchema,
+import { loginSchema, registerSchema } from "../schemes/auth.schema";
 
-} from "../schemes/auth.schema";
-
+// Login API response shape
 export interface LoginResponse {
     status: boolean;
     code: number;
@@ -26,6 +23,7 @@ export interface LoginResponse {
         }
     }
 }
+
 export type LoginFields = z.infer<typeof loginSchema>;
 export type RegisterFields = z.infer<typeof registerSchema>;
 

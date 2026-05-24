@@ -1,3 +1,5 @@
+// Diplomas API response types
+
 export type Diplomas = {
     payload: Payload;
 }

@@ -24,7 +24,8 @@ export default function RegisterPage() {
                     <Link href='/login' className='text-blue-600'>
                         {t('login')}
                     </Link>
-                </p>            </footer>
+                </p>
+            </footer>
         </main>
     )
 }

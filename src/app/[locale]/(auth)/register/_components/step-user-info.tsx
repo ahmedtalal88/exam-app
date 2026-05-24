@@ -56,7 +56,7 @@ export default function StepUserInfo({ form, onNext, onBack }: StepUserInfoProps
                         name="firstName"
                         render={({ field }) => (
                             <FormItem>
-                                <FormLabel>First name</FormLabel>
+                                <FormLabel>{t('firstName')}</FormLabel>
                                 <FormControl>
                                     <Input className='w-full' placeholder="Ahmed" {...field} autoComplete="given-name" />
                                 </FormControl>
@@ -69,7 +69,7 @@ export default function StepUserInfo({ form, onNext, onBack }: StepUserInfoProps
                         name="lastName"
                         render={({ field }) => (
                             <FormItem>
-                                <FormLabel>Last name</FormLabel>
+                                <FormLabel>{t('lastName')}</FormLabel>
                                 <FormControl>
                                     <Input className='w-full' placeholder="Abdullah" {...field} autoComplete="family-name" />
                                 </FormControl>
@@ -84,7 +84,7 @@ export default function StepUserInfo({ form, onNext, onBack }: StepUserInfoProps
                     name="username"
                     render={({ field }) => (
                         <FormItem>
-                            <FormLabel>Username</FormLabel>
+                            <FormLabel>{t('username')}</FormLabel>
                             <FormControl>
                                 <Input placeholder="abdullah" {...field} autoComplete="username" />
                             </FormControl>
@@ -98,7 +98,7 @@ export default function StepUserInfo({ form, onNext, onBack }: StepUserInfoProps
                     name="phone"
                     render={({ field }) => (
                         <FormItem>
-                            <FormLabel>Phone</FormLabel>
+                            <FormLabel>{t('phone')}</FormLabel>
                             <FormControl>
                                 <PhoneInput placeholder="1012345678" {...field} autoComplete="tel" />
                             </FormControl>

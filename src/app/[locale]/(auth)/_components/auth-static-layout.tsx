@@ -4,7 +4,7 @@ import React from 'react';
 import { cn } from '@/lib/utils/tailwind-merge';
 import { Brain, BookOpenCheck, RectangleEllipsis, FolderCode, LucideIcon } from 'lucide-react';
 import { useTranslations } from 'next-intl';
-import LanguageSwitcher from '@/components/shared/language-switcher';
+// import LanguageSwitcher from '@/components/shared/language-switcher';
 
 interface FeatureItemProps {
     title: string;
@@ -18,7 +18,7 @@ const FeatureItem = ({ title, description, Icon }: FeatureItemProps) => {
             <div className="box-border flex items-center justify-center w-8 h-8 border border-blue-600 shrink-0">
                 <Icon size={18} className="text-blue-600" />
             </div>
-            <div className="flex flex-col items-start gap-1.5 flex-grow">
+            <div className="flex flex-col items-start gap-1.5 grow">
                 <h3 className="m-0 font-mono text-base font-semibold leading-snug text-blue-600">
                     {title}
                 </h3>
@@ -92,7 +92,7 @@ export default function AuthStaticLayout() {
                     </div>
                 </main>
             </div>
-            <LanguageSwitcher />
+            {/* <LanguageSwitcher /> */}
         </aside>
     );
 }

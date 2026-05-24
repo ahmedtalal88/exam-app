@@ -11,7 +11,6 @@ import SubmissionFeedback from '@/components/shared/submission-feedback'
 import { useTranslations } from 'next-intl'
 import { Link } from '@/i18n/navigation'
 
-
 const stepSchema = z.object({
     email: z.string().email('Email is invalid'),
 })
@@ -45,6 +44,7 @@ export default function StepForgotEmail({ form, onNext }: Props) {
     return (
         <Form {...stepForm}>
             <form onSubmit={handleNext} className="flex flex-col w-full gap-4">
+                {/* Header */}
                 <div className="mt-2 mb-2">
                     <h2 className="mt-8 text-3xl font-bold font-inter">{t('title')}</h2>
                     <p className="mt-2 font-mono text-[16px] text-muted-foreground">
@@ -52,6 +52,7 @@ export default function StepForgotEmail({ form, onNext }: Props) {
                     </p>
                 </div>
 
+                {/* Email Field */}
                 <FormField
                     control={stepForm.control}
                     name="email"
@@ -66,12 +67,15 @@ export default function StepForgotEmail({ form, onNext }: Props) {
                     )}
                 />
 
+                {/* Error Feedback */}
                 <SubmissionFeedback className="mt-1">{error?.message}</SubmissionFeedback>
 
+                {/* Submit Button */}
                 <Button type="submit" className="w-full mt-2" disabled={isPending}>
                     {isPending ? t('sending') : t('next')}
                 </Button>
 
+                {/* Footer Link */}
                 <p className="text-sm text-center text-muted-foreground">
                     {t('noAccount')}{' '}
                     <Link href="/register" className="font-medium text-primary hover:underline">

@@ -1,4 +1,4 @@
-
+// Generic API response types
 
 declare interface ErrorResponse {
     message: string;

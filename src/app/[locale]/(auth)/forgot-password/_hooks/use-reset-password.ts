@@ -14,6 +14,7 @@ export default function useResetPassword() {
 
     const { isPending, error, mutate } = useMutation({
         mutationFn: async (payload: ResetPasswordPayload) => {
+            // Submit new password with reset token
             const response = await fetch(`${process.env.NEXT_PUBLIC_API}/api/auth/reset-password`, {
                 method: 'POST',
                 body: JSON.stringify({
@@ -25,15 +26,12 @@ export default function useResetPassword() {
             })
 
             const data = await response.json()
-
-            if (!response.ok) {
-                throw new Error(data.message || 'Failed to reset password')
-            }
-
+            if (!response.ok) throw new Error(data.message || 'Failed to reset password')
             return data
         },
         onSuccess: () => {
             toast.success('Password has been reset successfully')
+            // Redirect to login after success
             router.push('/login')
         },
         onError: (err: Error) => {

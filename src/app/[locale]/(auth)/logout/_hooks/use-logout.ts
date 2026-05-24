@@ -4,8 +4,8 @@ import { JSON_HEADER } from "@/lib/constants/constant.api";
 
 export default function useLogout() {
     const logout = async () => {
+        // Invalidate token on server
         const session = await getSession()
-
         await fetch(`${process.env.NEXT_PUBLIC_API}/api/auth/logout`, {
             method: 'GET',
             headers: {
@@ -14,6 +14,7 @@ export default function useLogout() {
             },
         })
 
+        // Clear session and redirect to login
         signOut({ callbackUrl: '/login' })
     }
 

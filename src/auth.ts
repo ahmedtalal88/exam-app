@@ -19,6 +19,7 @@ export const authOptions: NextAuthOptions = {
                 username: {},
                 password: {},
             },
+            // Authenticate user against API and return user object
             authorize: async (credentials): Promise<any> => {
                 const response = await fetch(`${process.env.NEXT_PUBLIC_API}/api/auth/login`, {
                     method: 'POST',
@@ -31,9 +32,7 @@ export const authOptions: NextAuthOptions = {
 
                 const payload: LoginResponse = await response.json();
 
-                if (!response.ok) {
-                    throw new Error('Login failed')
-                }
+                if (!response.ok) throw new Error('Login failed')
 
                 return {
                     id: payload.payload.user.id,
@@ -57,6 +56,7 @@ export const authOptions: NextAuthOptions = {
         }),
     ],
     callbacks: {
+        // Attach accessToken and user to JWT
         jwt: ({ token, user }) => {
             if (user) {
                 token.accessToken = user.accessToken
@@ -64,6 +64,7 @@ export const authOptions: NextAuthOptions = {
             }
             return token;
         },
+        // Expose user and token to session
         session: ({ session, token }) => {
             session.user = token.user;
             session.token = token.accessToken;

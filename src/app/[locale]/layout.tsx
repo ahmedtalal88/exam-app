@@ -10,6 +10,7 @@ type LayoutProps = {
     params: Promise<{ locale: string }>;
 };
 
+// Fonts
 const geistMono = Geist_Mono({
     variable: "--font-geist-mono",
     subsets: ["latin"],
@@ -28,39 +29,30 @@ const notoKufiArabic = Noto_Kufi_Arabic({
     weight: ["400", "500", "600", "700"],
 });
 
-export async function generateMetadata({
-    params,
-}: Pick<LayoutProps, 'params'>) {
-
+// Dynamic metadata based on locale
+export async function generateMetadata({ params }: Pick<LayoutProps, 'params'>) {
     const { locale } = await params;
-
     const t = await getTranslations({ locale });
-
-    return {
-        title: t('title')
-    };
+    return { title: t('title') };
 }
 
+// Pre-render all supported locales
 export function generateStaticParams() {
     return routing.locales.map((locale) => ({ locale }));
 }
 
-export default async function LocaleLayout({
-    children,
-    params,
-}: LayoutProps) {
-
+export default async function LocaleLayout({ children, params }: LayoutProps) {
     const { locale } = await params;
 
-    if (!hasLocale(routing.locales, locale)) {
-        notFound();
-    }
+    // 404 if locale not supported
+    if (!hasLocale(routing.locales, locale)) notFound();
 
     setRequestLocale(locale);
 
     const messages = await getMessages();
 
     return (
+        // Set lang and dir (rtl for Arabic)
         <div
             lang={locale}
             dir={locale === "ar" ? "rtl" : "ltr"}

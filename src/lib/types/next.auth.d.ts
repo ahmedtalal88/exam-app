@@ -1,11 +1,7 @@
 import { User } from "next-auth"
 
-
-/**
-* The shape of the user object returned in the OAuth providers' `profile` callback,
-* or the second parameter of the `session` callback, when using a database.
-*/
 declare module "next-auth" {
+    // Extends next-auth User with app-specific fields
     interface User {
         accessToken: string;
         user: {
@@ -23,10 +19,8 @@ declare module "next-auth" {
             updatedAt: string,
         }
     }
-    /**
-        /**
-         * Returned by `useSession`, `getSession` and received as a prop on the `SessionProvider` React Context
-         */
+
+    // Extends Session to include token and full user object
     interface Session {
         token: string;
         user: {
@@ -42,15 +36,12 @@ declare module "next-auth" {
             profilePhoto: string,
             createdAt: string,
             updatedAt: string,
-
-
         }
     }
 }
 
-
-
 declare module "next-auth/jwt" {
+    // Extends JWT to include accessToken and user
     interface JWT {
         accessToken: string,
         user: {

@@ -32,6 +32,7 @@ export default function LoginForm() {
     return (
         <Form {...form}>
             <form onSubmit={form.handleSubmit(onSubmit)} className='flex flex-col w-full gap-4 my-7 md:my-9'>
+                {/* Username Field */}
                 <FormField
                     control={form.control}
                     name='username'
@@ -45,6 +46,8 @@ export default function LoginForm() {
                         </FormItem>
                     )}
                 />
+
+                {/* Password Field */}
                 <FormField
                     control={form.control}
                     name='password'
@@ -58,12 +61,16 @@ export default function LoginForm() {
                         </FormItem>
                     )}
                 />
+
+                {/* Forgot Password Link */}
                 <Link href='/forgot-password' className='text-sm text-primary font-medium block -mt-1.5 self-end'>
                     {t('forgotPassword')}
                 </Link>
 
+                {/* Error Feedback */}
                 <SubmissionFeedback className='mt-6'>{error?.message}</SubmissionFeedback>
 
+                {/* Submit Button */}
                 <Button
                     disabled={isPending || (!form.formState.isValid && form.formState.isSubmitted)}
                     type='submit'

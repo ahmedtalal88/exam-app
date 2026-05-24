@@ -12,6 +12,7 @@ import SubmissionFeedback from '@/components/shared/submission-feedback'
 import { useTranslations } from 'next-intl'
 import { Link } from '@/i18n/navigation'
 
+// Password validation schema
 const schema = z.object({
     password: z.string()
         .min(8, 'Password must be at least 8 characters')
@@ -28,6 +29,7 @@ type FormFields = z.infer<typeof schema>
 
 function ResetPasswordForm() {
     const t = useTranslations('auth.resetPassword')
+    // Get reset token from URL params
     const searchParams = useSearchParams()
     const token = searchParams.get('token') ?? ''
     const { isPending, error, resetPassword } = useResetPassword()
@@ -51,6 +53,7 @@ function ResetPasswordForm() {
             <div className="w-full max-w-md">
                 <Form {...form}>
                     <form onSubmit={onSubmit} className="flex flex-col w-full gap-4">
+                        {/* Header */}
                         <div className="mb-2">
                             <h2 className="text-2xl font-bold text-foreground">{t('title')}</h2>
                             <p className="mt-1 font-mono text-sm text-muted-foreground">
@@ -58,6 +61,7 @@ function ResetPasswordForm() {
                             </p>
                         </div>
 
+                        {/* New Password Field */}
                         <FormField
                             control={form.control}
                             name="password"
@@ -72,6 +76,7 @@ function ResetPasswordForm() {
                             )}
                         />
 
+                        {/* Confirm Password Field */}
                         <FormField
                             control={form.control}
                             name="confirmPassword"
@@ -86,12 +91,15 @@ function ResetPasswordForm() {
                             )}
                         />
 
+                        {/* Error Feedback */}
                         <SubmissionFeedback className="mt-1">{error?.message}</SubmissionFeedback>
 
+                        {/* Submit Button — disabled if no token */}
                         <Button type="submit" className="w-full mt-2" disabled={isPending || !token}>
                             {isPending ? t('resetting') : t('submit')}
                         </Button>
 
+                        {/* Footer Link */}
                         <p className="text-sm text-center text-muted-foreground">
                             {t('noAccount')}{' '}
                             <Link href="/register" className="font-medium text-primary hover:underline">
@@ -105,6 +113,7 @@ function ResetPasswordForm() {
     )
 }
 
+// Wrapped in Suspense for useSearchParams
 export default function ResetPasswordPage() {
     return (
         <Suspense fallback={null}>

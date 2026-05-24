@@ -7,9 +7,9 @@ const locales = ["en", "ar"];
 const privateRoutes = ["/account", "/diplomas", "/exams"];
 const authRoutes = ["/login", "/register", "/forgot-password"];
 
-// Create next-intl middleware
 const intlMiddleware = createIntlMiddleware(routing);
 
+// Detect locale from browser headers
 function getLocale(request: NextRequest): string {
     const acceptLanguage = request.headers.get('accept-language') || ''
     const browserLang = acceptLanguage.split(',')[0].split('-')[0].toLowerCase()
@@ -25,11 +25,10 @@ export default async function proxy(request: NextRequest) {
         return NextResponse.redirect(new URL(`/${locale}`, request.url))
     }
 
-    // Add locale if missing
+    // Add locale prefix if missing
     const pathnameHasLocale = locales.some(
         (locale) => pathname.startsWith(`/${locale}/`) || pathname === `/${locale}`
     )
-
     if (!pathnameHasLocale) {
         const locale = getLocale(request)
         return NextResponse.redirect(new URL(`/${locale}${pathname}`, request.url))
@@ -37,9 +36,7 @@ export default async function proxy(request: NextRequest) {
 
     // Run next-intl middleware
     const intlResponse = intlMiddleware(request);
-    if (intlResponse) {
-        return intlResponse;
-    }
+    if (intlResponse) return intlResponse;
 
     const token = await getToken({
         req: request,
@@ -49,7 +46,7 @@ export default async function proxy(request: NextRequest) {
     const pathnameWithoutLocale = pathname.replace(/^\/(en|ar)/, "") || "/";
     const locale = locales.find((l) => pathname.startsWith(`/${l}`)) || "en";
 
-    // Private routes
+    // Protect private routes — redirect to login if not authenticated
     const isPrivateRoute = privateRoutes.some((route) =>
         pathnameWithoutLocale.startsWith(route)
     ) || pathnameWithoutLocale === '/'
@@ -60,11 +57,10 @@ export default async function proxy(request: NextRequest) {
         return NextResponse.redirect(loginUrl)
     }
 
-    // Auth routes
+    // Redirect authenticated users away from auth routes
     const isAuthRoute = authRoutes.some((route) =>
         pathnameWithoutLocale.startsWith(route)
     )
-
     if (isAuthRoute && token) {
         return NextResponse.redirect(new URL(`/${locale}/diplomas`, request.url))
     }
