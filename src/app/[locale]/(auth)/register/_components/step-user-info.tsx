@@ -2,6 +2,7 @@
 import { UseFormReturn } from 'react-hook-form'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
+import { useTranslations } from 'next-intl'
 import { z } from 'zod'
 import { Button } from '@/components/ui/button'
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form'
@@ -19,6 +20,7 @@ type StepUserInfoProps = {
 type UserInfoFields = z.infer<typeof stepUserInfoSchema>
 
 export default function StepUserInfo({ form, onNext, onBack }: StepUserInfoProps) {
+    const t = useTranslations('auth.register')
     const stepForm = useForm<UserInfoFields>({
         resolver: zodResolver(stepUserInfoSchema),
         mode: 'onTouched',
@@ -42,7 +44,9 @@ export default function StepUserInfo({ form, onNext, onBack }: StepUserInfoProps
         <Form {...stepForm}>
             <form onSubmit={handleNext} className="flex flex-col gap-4 w-full">
                 <div className="mb-2">
-                    <p className="text-lg text-blue-600 font-inter font-bold text-[1.5rem] mt-1">Tell us more about you</p>
+                    <p className="text-lg text-blue-600 font-inter font-bold text-[1.5rem] mt-1">
+                        {t('tellUs')}
+                    </p>
                 </div>
 
                 {/* First & Last name in a row */}
@@ -105,10 +109,10 @@ export default function StepUserInfo({ form, onNext, onBack }: StepUserInfoProps
 
                 <div className="flex gap-3 mt-4">
                     <Button type="button" variant="secondary" className="flex-1" onClick={onBack}>
-                        ← Back
+                        {t('back')}
                     </Button>
                     <Button type="submit" className="flex-1">
-                        Next →
+                        {t('next')}
                     </Button>
                 </div>
             </form>

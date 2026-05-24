@@ -4,6 +4,7 @@ import React from 'react';
 import { cn } from '@/lib/utils/tailwind-merge';
 import { Brain, BookOpenCheck, RectangleEllipsis, FolderCode, LucideIcon } from 'lucide-react';
 import { useTranslations } from 'next-intl';
+import LanguageSwitcher from '@/components/shared/language-switcher';
 
 interface FeatureItemProps {
     title: string;
@@ -87,9 +88,11 @@ export default function AuthStaticLayout() {
                                 Icon={feature.Icon}
                             />
                         ))}
+
                     </div>
                 </main>
             </div>
+            <LanguageSwitcher />
         </aside>
     );
 }

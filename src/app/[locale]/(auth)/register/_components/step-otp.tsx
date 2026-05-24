@@ -1,6 +1,7 @@
 'use client'
 import { useState, useEffect } from 'react'
 import { UseFormReturn } from 'react-hook-form'
+import { useTranslations } from 'next-intl'
 import { Button } from '@/components/ui/button'
 import { InputOTP, InputOTPGroup, InputOTPSlot } from '@/components/ui/input-otp'
 import { RegisterFields } from '@/lib/types/auth'
@@ -15,6 +16,7 @@ type StepOtpProps = {
 }
 
 export default function StepOtp({ form, onNext, onBack }: StepOtpProps) {
+    const t = useTranslations('auth.register')
     const [otp, setOtp] = useState('')
     const [timer, setTimer] = useState(60)
     const email = form.getValues('email')
@@ -44,13 +46,13 @@ export default function StepOtp({ form, onNext, onBack }: StepOtpProps) {
     return (
         <div className="flex flex-col w-full gap-6">
             <div className="mb-2">
-                <h2 className="text-blue-600 font-inter font-bold text-[1.5rem] mt-1">Verify OTP</h2>
+                <h2 className="text-blue-600 font-inter font-bold text-[1.5rem] mt-1">{t('verifyOtp')}</h2>
                 <p className="w-full mt-1 text-sm text-muted-foreground">
-                    Please enter the 6-digits code we have sent to:{' '}
+                    {t('otpSentTo')}{' '}
                     <span className="font-medium text-foreground">{email}</span>
                     {' '}
                     <button type="button" onClick={onBack} className="text-xs text-primary hover:underline">
-                        Edit
+                        {t('edit')}
                     </button>
                 </p>
             </div>
@@ -72,16 +74,16 @@ export default function StepOtp({ form, onNext, onBack }: StepOtpProps) {
 
             <p className="text-sm text-center text-muted-foreground">
                 {timer > 0 ? (
-                    <>You can request another code in: <span className="font-medium text-foreground">{timer}s</span></>
+                    <>{t('resendIn')} <span className="font-medium text-foreground">{timer}s</span></>
                 ) : (
-                    <>Didn&apos;t receive the code?{' '}
+                    <>{t('didntReceive')}{' '}
                         <button
                             type="button"
                             onClick={handleResend}
                             disabled={isResending}
                             className="font-medium text-primary hover:underline disabled:opacity-50"
                         >
-                            {isResending ? 'Sending...' : 'Resend'}
+                            {isResending ? t('sending') : t('resend')}
                         </button>
                     </>
                 )}
@@ -89,7 +91,7 @@ export default function StepOtp({ form, onNext, onBack }: StepOtpProps) {
 
             <div className="flex gap-3">
                 <Button type="button" variant="secondary" className="flex-1" onClick={onBack}>
-                    ← Back
+                    {t('back')}
                 </Button>
                 <Button
                     type="button"
@@ -97,7 +99,7 @@ export default function StepOtp({ form, onNext, onBack }: StepOtpProps) {
                     onClick={handleVerify}
                     disabled={otp.length < 6 || isPending}
                 >
-                    {isPending ? 'Verifying...' : 'Verify Code'}
+                    {isPending ? t('verifying') : t('verifyCode')}
                 </Button>
             </div>
         </div>

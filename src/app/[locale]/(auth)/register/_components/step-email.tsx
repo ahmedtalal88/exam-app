@@ -2,6 +2,7 @@
 import { UseFormReturn } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useForm } from 'react-hook-form'
+import { useTranslations } from 'next-intl'
 import { z } from 'zod'
 import { Button } from '@/components/ui/button'
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form'
@@ -17,6 +18,7 @@ type StepEmailProps = {
 type EmailFields = z.infer<typeof stepEmailSchema>
 
 export default function StepEmail({ form, onNext }: StepEmailProps) {
+    const t = useTranslations('auth.register')
     const stepForm = useForm<EmailFields>({
         resolver: zodResolver(stepEmailSchema),
         mode: 'onTouched',
@@ -40,7 +42,7 @@ export default function StepEmail({ form, onNext }: StepEmailProps) {
                     name="email"
                     render={({ field }) => (
                         <FormItem>
-                            <FormLabel>Email</FormLabel>
+                            <FormLabel>{t('steps.email')}</FormLabel>
                             <FormControl>
                                 <Input placeholder="user@example.com" {...field} autoComplete="email" />
                             </FormControl>
@@ -50,7 +52,7 @@ export default function StepEmail({ form, onNext }: StepEmailProps) {
                 />
 
                 <Button type="submit" className="w-full mt-4">
-                    Next →
+                    {t('next')}
                 </Button>
 
 
