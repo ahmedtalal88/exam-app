@@ -40,8 +40,13 @@ export default function Sidebar() {
         <aside className="flex flex-col gap-15 items-start p-10 bg-blue-50 h-full w-90.5 shrink-0">
             {/* Logo */}
             <div className="flex flex-col gap-2">
-                <Image src='/public/Logo1.png.png' alt="Elevate" width={192} height={37} className="object-contain" />
-                <div className="flex items-center gap-2">
+                <Image
+                    src="/Logo1.png"
+                    alt="Elevate"
+                    width={192}
+                    height={37}
+                    className="object-contain"
+                />                <div className="flex items-center gap-2">
                     <FolderCode className="text-blue-600 size-7" />
                     <span className="font-mono text-lg font-semibold text-blue-600">Exam App</span>
                 </div>

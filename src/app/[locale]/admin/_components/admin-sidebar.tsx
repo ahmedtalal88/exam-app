@@ -43,7 +43,7 @@ export default function AdminSidebar() {
             {/* Logo */}
             <div className="flex flex-col gap-2">
                 <Image
-                    src="/folder-code.svg"
+                    src="/Logo1.png"
                     alt="Exam App"
                     width={40}
                     height={40}
