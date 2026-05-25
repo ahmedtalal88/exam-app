@@ -19,10 +19,12 @@ function getLocale(request: NextRequest): string {
 export default async function proxy(request: NextRequest) {
     const { pathname } = request.nextUrl;
 
-    // Redirect root to detected locale
+    // Redirect root to locale login
     if (pathname === '/') {
         const locale = getLocale(request)
-        return NextResponse.redirect(new URL(`/${locale}`, request.url))
+        return NextResponse.redirect(
+            new URL(`/${locale}/login`, request.url)
+        )
     }
 
     // Add locale prefix if missing
@@ -51,7 +53,7 @@ export default async function proxy(request: NextRequest) {
     // Protect private routes — redirect to login if not authenticated
     const isPrivateRoute = privateRoutes.some((route) =>
         pathnameWithoutLocale.startsWith(route)
-    ) || pathnameWithoutLocale === '/'
+    )
 
     if (isPrivateRoute && !token) {
         const loginUrl = new URL(`/${locale}/login`, request.url)
