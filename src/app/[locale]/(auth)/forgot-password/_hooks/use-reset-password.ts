@@ -2,6 +2,7 @@ import { useMutation } from '@tanstack/react-query'
 import { toast } from 'sonner'
 import { useRouter } from 'next/navigation'
 import { JSON_HEADER } from '@/lib/constants/constant.api'
+import { useLocale } from 'next-intl'
 
 type ResetPasswordPayload = {
     token: string
@@ -11,7 +12,7 @@ type ResetPasswordPayload = {
 
 export default function useResetPassword() {
     const router = useRouter()
-
+    const locale = useLocale()
     const { isPending, error, mutate } = useMutation({
         mutationFn: async (payload: ResetPasswordPayload) => {
             // Submit new password with reset token
@@ -32,7 +33,7 @@ export default function useResetPassword() {
         onSuccess: () => {
             toast.success('Password has been reset successfully')
             // Redirect to login after success
-            router.push('/login')
+            router.push(`/${locale}/login`)
         },
         onError: (err: Error) => {
             toast.error(err.message || 'Failed to reset password')

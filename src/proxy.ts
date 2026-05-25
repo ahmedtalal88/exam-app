@@ -31,7 +31,9 @@ export default async function proxy(request: NextRequest) {
     )
     if (!pathnameHasLocale) {
         const locale = getLocale(request)
-        return NextResponse.redirect(new URL(`/${locale}${pathname}`, request.url))
+        const url = new URL(`/${locale}${pathname}`, request.url)
+        url.search = request.nextUrl.search
+        return NextResponse.redirect(url)
     }
 
     // Run next-intl middleware

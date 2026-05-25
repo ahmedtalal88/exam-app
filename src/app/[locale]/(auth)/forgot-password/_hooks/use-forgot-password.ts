@@ -10,7 +10,7 @@ export default function useForgotPassword() {
                 method: 'POST',
                 body: JSON.stringify({
                     email,
-                    redirectUrl: `${window.location.origin}/reset-password`
+                    redirectUrl: `${window.location.origin}/${window.location.pathname.split('/')[1]}/reset-password`
                 }),
                 headers: { ...JSON_HEADER },
             })

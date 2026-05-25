@@ -58,7 +58,8 @@ export default function AdminSidebar() {
             <nav className="flex flex-col justify-between flex-1 w-full min-h-0 ">
                 <div className="flex flex-col w-full gap-1">
                     {NAV_LINKS.map(({ href, label, icon: Icon }) => {
-                        const isActive = pathname === href || pathname.startsWith(href)
+                        const isActive = pathname === href || pathname.startsWith(href) ||
+                            pathname.includes(href.replace('/admin', ''))
                         return (
                             <Link
                                 key={href}
@@ -100,13 +101,13 @@ export default function AdminSidebar() {
                     </div>
 
                     <DropdownMenu>
-                        <DropdownMenuTrigger className="flex items-center justify-center rounded size-7 hover:bg-white/10 transition-colors">
+                        <DropdownMenuTrigger className="flex items-center justify-center transition-colors rounded size-7 hover:bg-white/10">
                             <EllipsisVertical className="size-[18px] text-gray-400" />
                         </DropdownMenuTrigger>
-                        <DropdownMenuContent align="end" className="bg-white border border-gray-200 w-40">
+                        <DropdownMenuContent align="end" className="w-40 bg-white border border-gray-200">
                             <DropdownMenuItem
                                 onClick={() => router.push('/admin/account')}
-                                className="flex items-center gap-2 font-mono text-sm hover:bg-gray-100 cursor-pointer"
+                                className="flex items-center gap-2 font-mono text-sm cursor-pointer hover:bg-gray-100"
                             >
                                 <UserRound className="mr-2 size-4" />
                                 Account
@@ -114,13 +115,13 @@ export default function AdminSidebar() {
 
                             <DropdownMenuItem
                                 onClick={() => router.push('/admin/diplomas')}
-                                className="flex items-center gap-2 font-mono text-sm hover:bg-gray-100 cursor-pointer"
+                                className="flex items-center gap-2 font-mono text-sm cursor-pointer hover:bg-gray-100"
                             >
                                 <LayoutGrid className="mr-2 size-4" />
                                 Application
                             </DropdownMenuItem>
 
-                            <div className="border-t my-1" />
+                            <div className="my-1 border-t" />
 
                             <DropdownMenuItem onClick={logout} className="flex items-center gap-2 font-mono text-sm text-red-500 cursor-pointer ">
                                 <LogOut className="mr-2 size-4" />
