@@ -1,5 +1,5 @@
 'use client'
-import Link from 'next/link'
+import { Link } from '@/i18n/navigation'
 import { usePathname } from 'next/navigation'
 import { GraduationCap, UserRound, FolderCode, EllipsisVertical, LogOut, Settings } from 'lucide-react'
 import { getSession } from 'next-auth/react'
@@ -41,12 +41,13 @@ export default function Sidebar() {
             {/* Logo */}
             <div className="flex flex-col gap-2">
                 <Image
-                    src="/Logo1.png"
+                    src="/Logo.png"
                     alt="Elevate"
                     width={192}
                     height={37}
                     className="object-contain"
-                />                <div className="flex items-center gap-2">
+                    unoptimized
+                /><div className="flex items-center gap-2">
                     <FolderCode className="text-blue-600 size-7" />
                     <span className="font-mono text-lg font-semibold text-blue-600">Exam App</span>
                 </div>
